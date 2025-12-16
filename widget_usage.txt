@@ -1,0 +1,95 @@
+import 'package:my_app/widgets/custom_input_field.dart';
+
+// Search bar
+CustomInputField(
+  placeholderText: 'Enter your search query...',
+  prefixIcon: Icons.search,
+  isFullWidth: true,
+  obscureText: false,
+  onChanged: (value) {
+    setState(() {
+      searchQuery = value;
+      currentPage = 0;
+    });
+  },
+),
+
+--------------------------------------------
+
+import 'package:intl/intl.dart';
+final TextEditingController dateController = TextEditingController();
+
+// Input Date
+CustomInputField(
+  placeholderText: 'YYYY-MM-DD',
+  prefixIcon: Icons.calendar_today,
+  controller: dateController,
+  onChanged: (value) {},
+  keyboardType: TextInputType.datetime,
+  obscureText: false,
+  isFullWidth: true,
+  onTap: () async {
+    // Show date picker on tap
+    final DateTime? pickedDate = await showDatePicker(
+      context: context,
+      initialDate: DateTime.now(),
+      firstDate: DateTime(2000),
+      lastDate: DateTime(2101),
+    );
+
+    if (pickedDate != null) {
+      // Format the date using intl package
+      dateController.text = DateFormat(
+        'yyyy-MM-dd',
+      ).format(pickedDate);
+    }
+  },
+),
+
+--------------------------------------------
+
+import 'package:my_app/widgets/custom_button.dart';
+
+// Custom Elevated Button
+CustomButton(
+  onPressed:
+      currentPage < totalPages - 1
+          ? () => setState(() => currentPage++)
+          : null,
+  label: "Next",
+  isFullWidth: false,
+  color: Colors.black,
+  textColor: Colors.white,
+),
+
+--------------------------------------------
+
+import 'package:my_app/widgets/custom_select_field.dart';
+String? selectedService;
+
+// Single Select Dropdown
+CustomDropdown<String>(
+  label: "Select service",
+  value: selectedService,
+  items: ["Cleaning", "Plumbing", "Electric"],
+  onChanged: (val) => setState(() => selectedService = val),
+  isSearch: true, // Turn search on
+  isFullWidth: true,
+),
+
+--------------------------------------------
+import 'package:my_app/widgets/custom_select_field.dart';
+List<String> selectedCategories = [];
+
+// Multi Select Dropdown
+CustomDropdown<String>(
+  label: "Select Categories",
+  items: ["Cleaning", "Repair", "Electric", "Painting"],
+  selectedItems: selectedCategories,
+  onChangedMulti: (list) => setState(() => selectedCategories = list),
+  isMultiSelect: true,
+  isSearch: true,
+  isFullWidth: true,
+),
+
+--------------------------------------------
